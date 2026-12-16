@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stagelight — Event waiting screen</title>
-<link rel="stylesheet" href="./display-designs.css?v=d01d78ad2ff6">
+<link rel="stylesheet" href="./display-designs.css?v=fa0982497faf">
 <meta name="description" content="Build an event countdown with animated designs, your logo, and music.">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" href="./assets/favicon-32.png">
@@ -18,7 +18,7 @@
 })();
 </script>
 <script src="./media-player.js?v=0d6c25b50a3c"></script>
-<script src="./support.js?v=8d0661c79caa"></script>
+<script src="./support.js?v=f952e02f828e"></script>
 </head>
 <body>
 <x-dc>
@@ -548,29 +548,40 @@ class Component extends DCLogic {
   };
 
   VARIANTS = [
-    { name: 'Soft Mesh', count: 5, op: 0.5, mode: 'scatter' },
-    { name: 'Halo', count: 4, op: 0.6, mode: 'halo' },
-    { name: 'Aurora', count: 4, op: 0.5, mode: 'aurora' },
-    { name: 'Field', count: 2, op: 0.62, mode: 'field' },
+    { name: 'Soft Mesh', count: 5, op: 0.5, mode: 'scatter', category: 'Retro' },
+    { name: 'Halo', count: 4, op: 0.6, mode: 'halo', category: 'Retro' },
+    { name: 'Aurora', count: 4, op: 0.5, mode: 'aurora', category: 'Retro' },
+    { name: 'Field', count: 2, op: 0.62, mode: 'field', category: 'Retro' },
     { name: 'Aurora Flow', count: 0, op: 0, mode: 'shader' },
     { name: 'Silk Drift', count: 0, op: 0, mode: 'shader', shader: 'silk' },
-    { name: 'Lava Cells', count: 0, op: 0, mode: 'shader', shader: 'metaball' },
-    { name: 'Stained Glass', count: 0, op: 0, mode: 'shader', shader: 'voronoi' },
+    { name: 'Lava Cells', count: 0, op: 0, mode: 'shader', shader: 'metaball', category: 'Retro' },
+    { name: 'Stained Glass', count: 0, op: 0, mode: 'shader', shader: 'voronoi', category: 'Retro' },
     { name: 'Vortex Gate', count: 0, op: 0, mode: 'shader', shader: 'tunnel' },
     { name: 'Prism Rain',      count: 0, op: 0, mode: 'shader', shader: 'prism' },
     { name: 'Solar Corona',    count: 0, op: 0, mode: 'shader', shader: 'solar' },
     { name: 'Deep Tide',       count: 0, op: 0, mode: 'shader', shader: 'tide' },
-    { name: 'Neon Grid',       count: 0, op: 0, mode: 'shader', shader: 'grid' },
+    { name: 'Neon Grid',       count: 0, op: 0, mode: 'shader', shader: 'grid', category: 'Retro' },
     { name: 'Ember',           count: 0, op: 0, mode: 'shader', shader: 'ember' },
-    { name: 'Marble',          count: 0, op: 0, mode: 'shader', shader: 'marble' },
-    { name: 'Plasma Storm',    count: 0, op: 0, mode: 'shader', shader: 'plasma' },
-    { name: 'Smoke',           count: 0, op: 0, mode: 'shader', shader: 'smoke' },
+    { name: 'Marble',          count: 0, op: 0, mode: 'shader', shader: 'marble', category: 'Retro' },
+    { name: 'Plasma Storm',    count: 0, op: 0, mode: 'shader', shader: 'plasma', category: 'Retro' },
+    { name: 'Smoke',           count: 0, op: 0, mode: 'shader', shader: 'smoke', category: 'Retro' },
     { name: 'Lobby Glow', mode: 'css', count: 0, op: 0, category: 'Streamer', isNew: true, scene: 'lobby', background: 'radial-gradient(ellipse at 15% 10%,#6336b1,transparent 65%),radial-gradient(ellipse at 90% 100%,#35245c,transparent 55%),#120e21', ink: '#f5f3ff' },
     { name: 'Pixel Arcade', mode: 'css', count: 0, op: 0, category: 'Retro gaming', isNew: true, scene: 'pixel', background: 'linear-gradient(135deg,#181138,#311741)', ink: '#fff4db' },
     { name: 'Synthwave Highway', mode: 'css', count: 0, op: 0, category: 'Retro gaming', isNew: true, scene: 'synth', background: 'linear-gradient(#130e29 5%,#4d174c 53%,#160f2b 54%)', ink: '#fff1fc' },
     { name: 'Signal HUD', mode: 'css', count: 0, op: 0, category: 'Streamer', isNew: true, scene: 'hud', background: 'radial-gradient(ellipse at 50% 50%,#14343e,#080f17)', ink: '#d7ffef' },
     { name: 'Paper Studio', mode: 'css', count: 0, op: 0, category: 'Minimal', isNew: true, scene: 'paper', background: 'radial-gradient(ellipse at 0% 0%,#e2d8fb,transparent 60%),radial-gradient(ellipse at 100% 100%,#d8eff1,transparent 65%),#f8f8fc', ink: '#222436' },
     { name: 'Midnight Circuit', mode: 'css', count: 0, op: 0, category: 'Streamer', isNew: true, scene: 'circuit', background: 'linear-gradient(145deg,#121c2a,#10101a)', ink: '#e4f5ff' },
+    { name: 'Frostfall', mode: 'css', count: 0, op: 0, category: 'Winter', isNew: true, scene: 'frost', background: 'linear-gradient(180deg,#0d1b2e,#1c3550 55%,#3e2f56)', ink: '#dff4ff' },
+    { name: 'Northern Lights', mode: 'css', count: 0, op: 0, category: 'Winter', isNew: true, scene: 'lights', background: 'linear-gradient(180deg,#050a1a,#0d2038)', ink: '#c9ffef' },
+    { name: 'Blossom Drift', mode: 'css', count: 0, op: 0, category: 'Spring', isNew: true, scene: 'blossom', background: 'radial-gradient(ellipse at 20% 0%,#ffe3f1,transparent 60%),linear-gradient(160deg,#fdf5fb,#efe6f7)', ink: '#4a2a4f' },
+    { name: 'Meadow Dawn', mode: 'css', count: 0, op: 0, category: 'Spring', isNew: true, scene: 'meadow', background: 'linear-gradient(180deg,#eaf7ff,#e8f6e4 60%,#d3efc8)', ink: '#2f5233' },
+    { name: 'Sunburst Shore', mode: 'css', count: 0, op: 0, category: 'Summer', isNew: true, scene: 'shore', background: 'linear-gradient(180deg,#ffd76e 0%,#ff9a56 45%,#2ec4b6 100%)', ink: '#5c2a09' },
+    { name: 'Heatwave', mode: 'css', count: 0, op: 0, category: 'Summer', isNew: true, scene: 'heat', background: 'radial-gradient(ellipse at 50% 110%,#ff6b35,#c9184a 60%,#5a1024)', ink: '#ffe5d9' },
+    { name: 'Autumn Ember', mode: 'css', count: 0, op: 0, category: 'Fall', isNew: true, scene: 'ember', background: 'radial-gradient(ellipse at 80% 10%,#ffb0405c,transparent 55%),linear-gradient(160deg,#3d2314,#68421c 60%,#8c5a24)', ink: '#ffe9c7' },
+    { name: 'Harvest Moon', mode: 'css', count: 0, op: 0, category: 'Fall', isNew: true, scene: 'harvest', background: 'radial-gradient(circle at 78% 18%,#fff3d6 0 12%,#e8b04b 13%,transparent 30%),linear-gradient(180deg,#1d2440,#2e1f3d)', ink: '#f8ecd8' },
+    { name: 'Glass Aurora', mode: 'css', count: 0, op: 0, category: 'Liquid Glass', isNew: true, scene: 'glassaurora', background: 'conic-gradient(from 210deg at 50% 40%,#6d4aff42,#3670e542,#842cbd42,#6d4aff42)', ink: '#f4f2ff' },
+    { name: 'Glass Bloom', mode: 'css', count: 0, op: 0, category: 'Liquid Glass', isNew: true, scene: 'glassbloom', background: 'radial-gradient(ellipse at 30% 30%,#c86bff40,transparent 55%),radial-gradient(ellipse at 70% 60%,#36b5e540,transparent 55%),linear-gradient(150deg,#12091d,#1b1030)', ink: '#f2ecff' },
+    { name: 'Glass Prism', mode: 'css', count: 0, op: 0, category: 'Liquid Glass', isNew: true, scene: 'glassprism', background: 'conic-gradient(from 45deg at 60% 35%,#ff5db154,#ff8a5d54,#ffc44d54,#7bd88f54,#4dd0e154,#5da9ff54,#a05dff54,#ff5db154)', ink: '#ffffff' },
   ];
 
   DISPLAY_FONTS = [
@@ -582,6 +593,7 @@ class Component extends DCLogic {
     { id: 'serif', name: 'Editorial serif', family: "Georgia,'Times New Roman',serif", weight: 400 },
   ];
   designGroup(v) { return v.category || (['grid', 'tunnel', 'plasma'].includes(v.shader) ? 'Retro gaming' : 'Ambient'); }
+  seasonNow() { const m = new Date().getMonth(); return m < 2 || m === 11 ? 'Winter' : m < 5 ? 'Spring' : m < 8 ? 'Summer' : 'Fall'; }
   visibleDesigns() { const q = this.state.designSearch.trim().toLowerCase(); return this.VARIANTS.map((v,i)=>({v,i})).filter(({v}) => (this.state.designCategory === 'All' || (this.state.designCategory === 'New' ? v.isNew : this.designGroup(v) === this.state.designCategory)) && (!q || (v.name + ' ' + this.designGroup(v)).toLowerCase().includes(q))); }
   setDesignSearch = (e) => this.setState({ designSearch: e.target.value });
   setDisplayFont = (e) => { if (this.DISPLAY_FONTS.some(f=>f.id===e.target.value)) this.setState({ displayFont: e.target.value }); };
@@ -1917,7 +1929,7 @@ class Component extends DCLogic {
       // design + glass
       variants, shuffle: this.shuffle,
       designSearch: st.designSearch, setDesignSearch: this.setDesignSearch, noDesignResults: !variants.length, designCountLabel: variants.length + ' of ' + this.VARIANTS.length + ' designs · ' + (this.VARIANTS[st.variantIdx] || this.VARIANTS[0]).name + ' active',
-      designCategories: ['All', 'New', ...new Set(this.VARIANTS.map(v=>this.designGroup(v)))].map(name=>({label:name,selected:st.designCategory===name,onClick:()=>this.setState({designCategory:name}),border:st.designCategory===name?pal.accent:'var(--sl-border-md)',bg:st.designCategory===name?this.rgba(accentArr,.12):'var(--sl-card)'})),
+      designCategories: ['All', 'New', this.seasonNow(), ...new Set(this.VARIANTS.map(v=>this.designGroup(v)).filter(c=>c!==this.seasonNow()))].map(name=>({label:name,selected:st.designCategory===name,onClick:()=>this.setState({designCategory:name}),border:st.designCategory===name?pal.accent:'var(--sl-border-md)',bg:st.designCategory===name?this.rgba(accentArr,.12):'var(--sl-card)'})),
       displayFont: st.displayFont, displayFonts: this.DISPLAY_FONTS, setDisplayFont: this.setDisplayFont,
       displayFamily: (this.DISPLAY_FONTS.find(f=>f.id===st.displayFont)||this.DISPLAY_FONTS[0]).family, displayWeight: (this.DISPLAY_FONTS.find(f=>f.id===st.displayFont)||this.DISPLAY_FONTS[0]).weight, sceneMode: stVariant.scene || '',
       shuffleLabel: shuffleActive ? 'Shuffled' : 'Shuffle',
