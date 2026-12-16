@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Stagelight Blog</title>
+    <link>https://www.stagelight.t64.org/blog.html</link>
+    <atom:link href="https://www.stagelight.t64.org/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Designs, how-tos, and event ideas from Stagelight — the free waiting-room builder for meetings, streams, and launches.</description>
+    <language>en</language>
+    <item>
+      <title>What's new: seasonal, retro, and liquid glass designs</title>
+      <link>https://www.stagelight.t64.org/blog-seasonal-retro-liquid-glass-designs.html</link>
+      <guid>https://www.stagelight.t64.org/blog-seasonal-retro-liquid-glass-designs.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Eleven new designs join the library: winter-to-fall seasonal scenes, a retro folder for the classics, and three liquid glass looks — with the season picked for you.</description>
+    </item>
+    <item>
+      <title>How to put a countdown timer in your Zoom waiting room</title>
+      <link>https://www.stagelight.t64.org/blog-zoom-countdown-waiting-room.html</link>
+      <guid>https://www.stagelight.t64.org/blog-zoom-countdown-waiting-room.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Greet attendees with a polished countdown and music before your Zoom meeting starts — no downloads, no accounts, about three minutes of setup.</description>
+    </item>
+  </channel>
+</rss>
