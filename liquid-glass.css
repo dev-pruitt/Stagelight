@@ -1,0 +1,185 @@
+/* ================================================================
+   Stagelight — Liquid Glass design system
+   Inspired by liquidglass.onemorethink.dev (Apple Liquid Glass).
+   Pure CSS fallback form: frosted panes, saturated backdrop-blur,
+   bright rims, specular sheen, over drifting color ambience.
+   Loaded AFTER each page's own stylesheet so it wins the cascade.
+   Contrast-safe: text sits on frosted glass with adaptive tints,
+   never raw on the colored ambience behind it.
+   ================================================================ */
+
+:root {
+  --lg-glass:        rgba(255,255,255,0.58);
+  --lg-glass-strong: rgba(255,255,255,0.74);
+  --lg-glass-chip:   rgba(255,255,255,0.50);
+  --lg-rim:          rgba(255,255,255,0.70);
+  --lg-rim-dark-bg:  rgba(255,255,255,0.16);
+  --lg-hairline:     rgba(255,255,255,0.34);
+  --lg-sheen:        linear-gradient(115deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.07) 26%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.16) 100%);
+  --lg-shadow:      0 24px 68px rgba(28,30,60,0.16), 0 4px 10px rgba(28,30,60,0.07);
+  --lg-shadow-lg:   0 34px 90px rgba(28,30,60,0.22), 0 6px 14px rgba(28,30,60,0.09);
+  --lg-radius:       20px;
+}
+
+/* Dark-mode pages (streamers, app dark scheme, prefers dark) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lg-glass:        rgba(30,32,44,0.55);
+    --lg-glass-strong: rgba(38,40,54,0.72);
+    --lg-glass-chip:   rgba(42,44,60,0.50);
+    --lg-rim:          rgba(255,255,255,0.16);
+    --lg-sheen:        linear-gradient(115deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 26%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.06) 100%);
+    --lg-shadow:      0 24px 68px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.35);
+    --lg-shadow-lg:   0 34px 90px rgba(0,0,0,0.55), 0 6px 14px rgba(0,0,0,0.4);
+  }
+}
+/* Streamers page forces dark scheme */
+:root[data-theme="dark"], .sl-dark-scheme {
+  --lg-glass:        rgba(30,32,44,0.55);
+  --lg-glass-strong: rgba(38,40,54,072,0.72);
+  --lg-glass-chip:   rgba(42,44,60,0.50);
+  --lg-rim:          rgba(255,255,255,0.16);
+  --lg-sheen:        linear-gradient(115deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 26%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.06) 100%);
+  --lg-shadow:      0 24px 68px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.35);
+  --lg-shadow-lg:   0 34px 90px rgba(0,0,0,0.55), 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* ── 1. Ambient color fields behind the glass (lit room to bend) ── */
+/* Marked aria-hidden decorative, hidden in reduced motion.        */
+.lg-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lg-ambient i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .55;
+}
+.lg-ambient i:nth-child(1) { width: 52vw; height: 52vw; left: -12vw;  top: -18vw; background: rgba(109,74,255,0.38); }
+.lg-ambient i:nth-child(2) { width: 44vw; height: 44vw; right: -10vw; top: 30vh;   background: rgba(54,112,229,0.30); animation: lg-drift-a 26s ease-in-out infinite alternate; }
+.lg-ambient i:nth-child(3) { width: 36vw; height: 36vw; left: 30vw;  bottom: -14vw; background: rgba(132,44,189,0.26); animation: lg-drift-b 32s ease-in-out infinite alternate-reverse; }
+@keyframes lg-drift-a { to { transform: translate(-7vw, 6vh) scale(1.14); } }
+@keyframes lg-drift-b { to { transform: translate(8vw, -5vh) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .lg-ambient i { animation: none; } }
+
+/* ── 2. Glass surfaces ──────────────────────────────────────────── */
+/* Glass pane: frosted panel. Behind it must sit color/motion,     */
+/* not a flat empty section — use with lg-ambient present.         */
+.lg-pane {
+  position: relative;
+  background: var(--lg-glass);
+  border: 1px solid var(--lg-rim);
+  border-radius: var(--lg-radius);
+  backdrop-filter: blur(26px) saturate(1.7);
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,0.42);
+  overflow: clip;
+}
+.lg-pane::after {
+  /* specular sheen across the face; clips to rounded corners via overflow:clip */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  pointer-events: none;
+}
+.lg-pane-strong { background: var(--lg-glass-strong); }
+
+/* Glass card: same recipe for content cards (help cards, steps, etc.) */
+.lg-card {
+  position: relative;
+  background: var(--lg-glass);
+  border: 1px solid var(--lg-rim);
+  border-radius: var(--lg-radius);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,0.40);
+}
+.lg-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-sheen);
+  pointer-events: none;
+}
+
+/* ── 3. Glass chips: buttons, badges, pills ────────────────────── */
+/* 40/48px rows per the library's layout guidance.                 */
+.lg-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 24px;
+  border: 1px solid var(--lg-rim);
+  background: var(--lg-glass-chip);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: 0 6px 18px rgba(28,30,60,0.10), inset 0 1px 0 rgba(50,52,90,0.10);
+  box-shadow: 0 6px 18px rgba(28,30,60,0.10), inset 0 1px 0 rgba(255,255,255,0.38);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .2s, background .2s;
+  position: relative;
+  overflow: clip;
+}
+.lg-chip:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  background: var(--lg-glass-strong);
+  box-shadow: 0 10px 26px rgba(28,30,60,0.16), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.lg-chip:active { transform: scale(.97); }
+.lg-chip:focus-visible { outline: 3px solid #4d6bff; outline-offset: 3px; }
+
+/* Tinted chip: the one main action per surface, per the library's guidance */
+.lg-chip--tinted {
+  background: linear-gradient(135deg, rgba(109,74,255,0.85), rgba(84,98,255,0.85));
+  border-color: rgba(255,255,255,0.28);
+  color: #fff;
+}
+.lg-chip--tinted:hover {
+  background: linear-gradient(135deg, rgba(119,84,255,0.92), rgba(94,108,255,0.92));
+  box-shadow: 0 12px 30px rgba(109,74,255,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+/* ── 4. Floating glass header (site chrome) ────────────────────── */
+.lg-header {
+  position: sticky;
+  top: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: sticky;
+  gap: 24px;
+  padding: 10px 22px;
+  border-radius: 60px;
+  border: 1px solid var(--lg-rim);
+  background: var(--glass-header, var(--lg-glass-strong));
+  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255, pill 0.45);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+/* ── 5. Text safety rails (hard rule: never dark-on-dark) ──────── */
+.lg-pane > :not(style):not(script):not(::after),
+.lg-card > :not(style):not(script):not(::after) { isolation: isolate; }
+/* Neutral text on glass, re-tinted per scheme via variables:    */
+.lg-pane, .lg-card, .lg-chip { color: inherit; }
+/* If a page's dark scheme is on, ensure light ink on glass:       */
+.sl-dark-scheme .lg-pane, .sl-dark-scheme .lg-card, .sl-dark-scheme .lg-chip,
+.streamers-page .lg-pane, .streamers-page .lg-card, .streamers-page .lg-chip { color: #f2f2f7; }
+
+/* ── 6. Reduced motion: freeze drift, keep the look ────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .lg-ambient { display: none; }
+  .lg-chip, .lg-chip:hover { transition: none; transform: none; }
+}
