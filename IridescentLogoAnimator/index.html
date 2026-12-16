@@ -9,21 +9,30 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --bg:       #f2f2f4;
-    --panel-bg: rgba(255,255,255,0.72);
-    --border:   rgba(0,0,0,0.07);
-    --text:     #1c1c1e;
-    --muted:    #6e6e73;
-    --accent:   #007aff;
-    --radius:   14px;
+    --bg:           #eef0f6;
+    --glass:        rgba(255,255,255,0.55);
+    --glass-strong: rgba(255,255,255,0.72);
+    --border:       rgba(255,255,255,0.65);
+    --border-soft:  rgba(0,0,0,0.07);
+    --text:         #1c1c1e;
+    --muted:        #5b5d66;
+    --accent:       #6d4aff;
+    --accent-soft:  rgba(109,74,255,0.10);
+    --sheen:        linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.05) 28%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.25) 100%);
+    --radius:       18px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg:       #1c1c1e;
-      --panel-bg: rgba(44,44,46,0.82);
-      --border:   rgba(255,255,255,0.08);
-      --text:     #f2f2f7;
-      --muted:    #8e8e93;
+      --bg:           #101014;
+      --glass:        rgba(28,28,34,0.55);
+      --glass-strong: rgba(38,38,46,0.72);
+      --border:       rgba(255,255,255,0.14);
+      --border-soft:  rgba(255,255,255,0.08);
+      --text:         #f2f2f7;
+      --muted:        #9a9aa4;
+      --accent:       #9d7bff;
+      --accent-soft:  rgba(157,123,255,0.16);
+      --sheen:        linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 28%, rgba(255,255,255,0) 55%, rgba(255,255,255,0.06) 100%);
     }
   }
 
@@ -36,11 +45,32 @@
     color: var(--text);
   }
 
+  /* ── Ambient light behind the glass (lit room for the glass to bend) ── */
+  #ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #ambient i {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .5;
+  }
+  #ambient i:nth-child(1) { width: 46vw; height: 46vw; left: -10vw; top: -14vw; background: rgba(109,74,255,0.35); }
+  #ambient i:nth-child(2) { width: 38vw; height: 38vw; right: -8vw; bottom: -12vw; background: rgba(0,180,255,0.28); animation: amb-drift 22s ease-in-out infinite alternate; }
+  #ambient i:nth-child(3) { width: 30vw; height: 30vw; left: 40vw; top: 46vh; background: rgba(255,110,199,0.22); animation: amb-drift 28s ease-in-out infinite alternate-reverse; }
+  @keyframes amb-drift { to { transform: translate(-6vw, 5vh) scale(1.12); } }
+  @media (prefers-reduced-motion: reduce) { #ambient i { animation: none; } }
+
   /* ── Canvas fills everything ───────────────────────────────────── */
   #canvas-wrap {
     flex: 1;
     position: relative;
     overflow: hidden;
+    z-index: 1;
   }
   #canvas-wrap canvas {
     display: block;
@@ -67,6 +97,13 @@
     color: var(--muted);
     text-align: center;
     max-width: 240px;
+    background: var(--glass);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10);
   }
   #canvas-wrap.drag-over #drop-zone { opacity: 1 !important; }
   #canvas-wrap.drag-over::after {
@@ -78,23 +115,50 @@
     pointer-events: none;
   }
 
-  /* ── Control panel ─────────────────────────────────────────────── */
+  /* ── Floating glass control panel ─────────────────────────────── */
   #panel {
-    width: 252px;
-    min-width: 252px;
+    width: 264px;
+    min-width: 264px;
     display: flex;
     flex-direction: column;
     gap: 0;
-    background: var(--panel-bg);
-    border-left: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    margin: 14px 14px 14px 0;
+    border-radius: var(--radius);
+    background: var(--glass-strong);
+    backdrop-filter: blur(28px) saturate(1.6);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 24px 60px rgba(20,20,40,0.18),
+      0 2px 6px rgba(20,20,40,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.5);
+    position: relative;
     overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 2;
+  }
+  #panel::before {
+    /* specular sheen along the glass face */
+    content: '';
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    #panel { box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.10); }
   }
 
   .panel-header {
     padding: 20px 18px 12px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-soft);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: linear-gradient(var(--glass-strong), var(--glass-strong));
+    backdrop-filter: blur(28px) saturate(1.6);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    border-radius: var(--radius) var(--radius) 0 0;
   }
   .panel-header h1 {
     font-size: 15px;
@@ -109,33 +173,39 @@
 
   .panel-section {
     padding: 14px 18px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border-soft);
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
 
-  /* File import button */
+  /* File import button — tinted glass pill */
   .import-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     width: 100%;
-    padding: 9px 14px;
-    border-radius: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
     border: 1px solid var(--border);
-    background: rgba(0,122,255,0.08);
+    background: var(--accent-soft);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
     color: var(--accent);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: background .15s;
+    transition: background .15s, transform .12s, box-shadow .15s;
   }
-  .import-btn:hover { background: rgba(0,122,255,0.14); }
+  .import-btn:hover {
+    background: rgba(109,74,255,0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 14px rgba(109,74,255,0.18);
+  }
+  .import-btn:active { transform: scale(.985); }
   #file-input { display: none; }
-
-  /* Sliders */
+/* Sliders */
   .control-row {
     display: flex;
     flex-direction: column;
@@ -190,18 +260,77 @@
     bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(20,20,22,0.88);
+    background: rgba(40,12,12,0.72);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(255,138,128,0.3);
     color: #ff8a80;
     font-size: 12px;
-    padding: 8px 16px;
-    border-radius: 10px;
+    padding: 9px 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
     pointer-events: none;
     opacity: 0;
     transition: opacity .3s;
     white-space: nowrap;
   }
   #error-toast.visible { opacity: 1; }
+
+  /* Glass slider overrides */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 26px;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--track, rgba(0,0,0,0.12));
+    border: 1px solid var(--border-soft);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    input[type="range"]::-webkit-slider-runnable-track { background: rgba(255,255,255,0.14); }
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(0,0,0,0.12);
+    border: 1px solid var(--border-soft);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #d8d8e2);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 3px 8px rgba(20,20,40,0.25), inset 0 1px 1px rgba(255,255,255,0.9);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffffff, #d8d8e2);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 3px 8px rgba(20,20,40,0.25);
+  }
+
+  .section-title {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .control-value {
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 550;
+  }
 </style>
+
 
 <!-- Three.js r168 via importmap -->
 <script type="importmap">
@@ -214,6 +343,8 @@
 </script>
 </head>
 <body>
+
+<div id="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div id="canvas-wrap">
   <canvas id="c"></canvas>
