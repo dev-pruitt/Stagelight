@@ -1585,7 +1585,15 @@ class Component extends DCLogic {
   }
 
   restorePrefs(saved) {
-    const fallback = Math.max(0, this.VARIANTS.findIndex((v) => v.mode === 'shader'));
+    // Fresh visits default to the season's flagship design (Frostfall in
+    // winter, etc.); Aurora Flow remains the year-round fallback.
+    const season = this.seasonNow();
+    let fallback = Math.max(0, this.VARIANTS.findIndex((v) => v.mode === 'shader'));
+    const seasonFlagship = { Winter: 'Frostfall', Spring: 'Blossom Drift', Summer: 'Sunburst Shore', Fall: 'Autumn Ember' }[season];
+    if (seasonFlagship) {
+      const idx = this.VARIANTS.findIndex((v) => v.category === season && v.name === seasonFlagship);
+      if (idx > -1) fallback = idx;
+    }
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) { this.setState({ variantIdx: fallback }); return; }
     const patch = {};
     for (const key of ['title', 'subtitle', 'colorSource', 'source', 'npStyle']) if (typeof saved[key] === 'string') patch[key] = saved[key];
