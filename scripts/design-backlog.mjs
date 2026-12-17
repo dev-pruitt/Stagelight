@@ -9,6 +9,7 @@
 export const designBacklog = [
   {
     slug: 'solstice-gala',
+    shipped: true, shippedDate: '2026-12-16',
     name: 'Solstice Gala', category: 'Winter', scene: 'gala',
     background: 'radial-gradient(ellipse at 50% 0%,#2b3a6759,transparent 55%),linear-gradient(175deg,#0a1024,#16204a 60%,#231a3a)',
     ink: '#ffe9b8',

@@ -158,7 +158,7 @@ class Component extends DCLogic {
     const p = this.props || {};
     const displayFamily = p.displayFamily || "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
     const digitWeight = [200,400,600,700].includes(Number(p.displayWeight)) ? Number(p.displayWeight) : 200;
-    const sceneClass = 'st-scene-' + (['lobby','pixel','synth','hud','paper','circuit','frost','lights','blossom','meadow','shore','heat','ember','harvest','glassaurora','glassbloom','glassprism'].includes(p.sceneMode) ? p.sceneMode : 'default');
+    const sceneClass = 'st-scene-' + (['lobby','pixel','synth','hud','paper','circuit','frost','lights','blossom','meadow','shore','heat','ember','harvest','glassaurora','glassbloom','glassprism','gala'].includes(p.sceneMode) ? p.sceneMode : 'default');
     const on = !!p.shader && p.shader !== 'iridescent';
     const iridOn = p.shader === 'iridescent';
 

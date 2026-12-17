@@ -5,6 +5,19 @@ const fmtDate = (iso) => new Date(iso + 'T09:00:00Z').toLocaleDateString('en-US'
 
 export const blogPosts = [
   {
+    slug: 'new-design-solstice-gala',
+    title: 'New design: Solstice Gala — golden celebration for winter events',
+    date: '2026-12-16',
+    tag: 'Product update',
+    description: 'A new Winter design joins the library: golden sparkle over midnight blue, with a horizon of light. Built for galas, award nights, and January kickoffs.',
+    body: `
+<p>The design library gains a formal streak today. <strong>Solstice Gala</strong> is live in the <a href="./app.html">Stagelight app</a> — deep midnight blue, slow-drifting golden sparkles, and a thin arc of light along the horizon.</p>
+<h2>When to reach for it</h2>
+<p>Winter celebration events: galas, award nights, January all-hands after-parties. Where <a href="./blog-seasonal-retro-liquid-glass-designs.html">Frostfall</a> is quiet snowfall for everyday countdowns, Solstice Gala adds ceremony — the visual equivalent of arriving somewhere.</p>
+<p>Like every Stagelight design, it adapts to your logo palette, keeps your countdown readable over the motion, and honors reduced-motion preferences. Pair it with your event title and a subtitle, and share the tab in Zoom, Meet, or Teams — the setup is the same three minutes covered in the <a href="./help.html">help guides</a>.</p>
+<p>Find it under the <strong>Winter</strong> category, or search "gala". More designs ship on a regular cadence — each one announced here.</p>`
+  },
+  {
     slug: 'seasonal-retro-liquid-glass-designs',
     title: "What's new: seasonal, retro, and liquid glass designs",
     date: '2026-12-16',
